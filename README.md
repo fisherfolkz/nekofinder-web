@@ -26,6 +26,18 @@ The development server listens on all network interfaces at port `8000`. Open th
 
 Both devices must be on the same local network; guest Wi-Fi or router client isolation may prevent them from connecting. This does not publish the app to the internet. User-created app data is stored in each browser, so it is not shared between devices.
 
+### GPS on phones through Tailscale
+
+Browser location access requires HTTPS when opening the site from another device. An HTTP LAN or Tailscale IP address can load the app but cannot provide GPS access.
+
+With the Laravel server running on port `8001`, run this on the computer hosting the app:
+
+```sh
+tailscale serve --bg http://127.0.0.1:8001
+```
+
+If prompted, follow Tailscale's link to enable HTTPS. Open the printed `https://…ts.net` address on the phone with Tailscale connected, then allow the browser's location prompt. Use the port printed by Laravel if it differs from `8001`. Tailscale Serve makes the app available within your tailnet. See the [Tailscale Serve documentation](https://tailscale.com/docs/reference/tailscale-cli/serve).
+
 The application entry point is Laravel's `public/index.php`; the home page is served by `HomeController` and rendered from `resources/views/welcome.blade.php`. Cat sightings, collections, and profile customizations remain local to each browser, as in the original demo.
 
 Users can register and log in before entering the app. Account records are stored in the configured database (SQLite by default), and passwords are hashed before they are saved. The SQLite database file is ignored by Git so local account data is not committed.

@@ -403,9 +403,9 @@
     textarea.field { height: 61px; padding: 9px 10px; resize: vertical; }
     .gps-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: white; border: 1px solid var(--line); border-radius: 9px; padding: 9px 10px; }
     .gps-actions { display: flex; flex: 0 0 auto; gap: 5px; }
-    .gps-copy { min-width: 0; }
+    .gps-copy { min-width: 0; flex: 1; }
     .gps-title { font-size: 10px; font-weight: 800; }
-    .gps-status { overflow: hidden; color: var(--muted); font: 9px "DM Mono", monospace; text-overflow: ellipsis; white-space: nowrap; }
+    .gps-status { color: #586860; font: 9px/1.5 "DM Mono", monospace; overflow-wrap: anywhere; }
     .pin-button { flex: 0 0 auto; display: flex; align-items: center; gap: 5px; padding: 7px 9px; border: 0; border-radius: 7px; background: var(--mint); color: var(--green-dark); font-size: 9px; font-weight: 800; }
     .pin-button svg { width: 13px; height: 13px; }
     .pin-button.secondary { background: #f0f3ef; color: #52665a; }
@@ -544,13 +544,13 @@
         <div class="profile-setup-card" id="profileSetup" hidden>
           <form class="setup-card" id="profileSetupForm">
             <div class="eyebrow">First things first</div><h2 id="setupTitle" style="margin-top:5px">Make your catster profile</h2><p class="subcopy">Choose a name for your neighborhood field notes.</p>
-            <label class="field-label" for="registeredName">REGISTERED NAME</label><input class="field" id="registeredName" maxlength="24" required value="Mika Reyes" autocomplete="name">
+            <label class="field-label" for="registeredName">REGISTERED NAME</label><input class="field" id="registeredName" maxlength="100" readonly value="{{ $account['name'] }}" autocomplete="name">
             <div class="setup-photo"><img id="setupPhotoPreview" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" alt="Profile photo preview"><label for="setupPhotoInput">Add a profile photo<input id="setupPhotoInput" type="file" accept="image/*"></label></div>
             <p class="setup-note">Your registered name is fixed after setup. You can update your profile photo later.</p>
             <button class="submit-button" type="submit" style="margin-top:16px">Create profile</button>
           </form>
         </div>
-        <div class="profile-head"><div class="profile-photo-wrap"><img class="profile-avatar" id="profileAvatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=85" alt="Profile portrait"><label class="profile-photo-button" for="profilePhotoInput" title="Change profile photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h-4L8 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-4z"/><circle cx="12" cy="13" r="3"/></svg></label><input class="profile-photo-input" id="profilePhotoInput" type="file" accept="image/*" aria-label="Choose profile photo"></div><div><div class="profile-name" id="profileName">Mika Reyes</div><div class="moniker" id="profileMoniker">🍊 Orange Cat Enthusiast</div><div class="profile-location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span id="profileLocation">Location permission needed</span></div></div></div>
+        <div class="profile-head"><div class="profile-photo-wrap"><img class="profile-avatar" id="profileAvatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=85" alt="Profile portrait"><label class="profile-photo-button" for="profilePhotoInput" title="Change profile photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h-4L8 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-4z"/><circle cx="12" cy="13" r="3"/></svg></label><input class="profile-photo-input" id="profilePhotoInput" type="file" accept="image/*" aria-label="Choose profile photo"></div><div><div class="profile-name" id="profileName">{{ $account['name'] }}</div><div class="moniker" id="profileMoniker">🍊 Orange Cat Enthusiast</div><div class="profile-location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span id="profileLocation">Location permission needed</span></div></div></div>
         <div class="level-panel"><div class="level-top"><div><div class="eyebrow">Neighborhood explorer</div><h2 id="levelName" style="margin-top:4px">Level 1 · Cat Curious</h2></div><span class="level-badge" id="levelBadge">LVL 01</span></div><div class="xp-copy" id="xpCopy" style="margin-top:12px">0 / 100 XP to next level</div><div class="xp-track"><div class="xp-fill" id="xpFill" style="width:0%"></div></div><div class="level-foot"><span id="levelBand">LEVELS 1–10</span><span id="nextLevel">LEVEL 2</span></div><details class="level-catalog" id="levelCatalogDisclosure"><summary>Browse all 100 levels & XP targets</summary><div class="level-catalog-list" id="levelCatalog"></div></details></div>
         <div class="profile-stats"><div class="profile-stat"><strong id="profileCats">0</strong><span>cats found</span></div><div class="profile-stat"><strong id="profileXp">0</strong><span>total XP</span></div><div class="profile-stat"><strong id="profileAreas">0</strong><span>areas visited</span></div></div>
         <section class="activity-panel" aria-labelledby="activityTitle">
@@ -733,7 +733,9 @@
       'Old-town lane': { moniker: 'Old-Town Local', name: 'Old-Town Local' },
       'Other public corner': { moniker: 'Corner Regular', name: 'Corner Regular' }
     };
-    const defaultState = { cats: starterCats, missingCats: [], activities: [], xp: 0, coins: 0, name: 'Mika Reyes', profileCreated: false, profilePhoto: '', sharePins: false, ownedCollectibles: [], completed: [], claimed: [], customArea: '' };
+    const account = {{ Illuminate\Support\Js::from($account) }};
+    const storageKey = `catster-state:${account.id}`;
+    const defaultState = { cats: starterCats, missingCats: [], activities: [], xp: 0, coins: 0, name: account.name, profileCreated: true, profilePhoto: '', sharePins: false, ownedCollectibles: [], completed: [], claimed: [], customArea: '' };
     let state = { ...defaultState };
     let database = null;
     let hasActivityHistory = false;
@@ -747,6 +749,7 @@
     let pendingMissingLocation = null;
     let replyPhotoMode = 'saved';
     let currentLocation = null;
+    let locationRequestPending = false;
     let activeQuestPeriod = 'daily';
     let leafletMap = null;
     let catMarkerLayer = null;
@@ -861,7 +864,7 @@
     }
     function openDatabase() {
       return new Promise((resolve, reject) => {
-        const request = indexedDB.open('catster-local', 1);
+        const request = indexedDB.open(`catster-local:${account.id}`, 1);
         request.onupgradeneeded = () => request.result.createObjectStore('app');
         request.onsuccess = () => resolve(request.result);
         request.onerror = () => reject(request.error);
@@ -875,7 +878,7 @@
       });
     }
     const save = () => {
-      try { localStorage.setItem('catster-state', JSON.stringify(state)); } catch {}
+      try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch {}
       if (database) {
         try { database.transaction('app', 'readwrite').objectStore('app').put(state, 'state'); } catch {}
       }
@@ -891,7 +894,7 @@
         }
         else {
           try {
-            const saved = JSON.parse(localStorage.getItem('catster-state') || 'null');
+            const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
             if (saved) {
               state = { ...defaultState, ...saved };
               hasActivityHistory = Array.isArray(saved.activities);
@@ -902,11 +905,14 @@
         }
       } catch {
         try {
-          const saved = JSON.parse(localStorage.getItem('catster-state') || '{}');
+          const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
           state = { ...defaultState, ...saved };
           hasActivityHistory = Array.isArray(saved.activities);
         } catch {}
       }
+      // The authenticated SQLite user record owns the account identity.
+      state.name = account.name;
+      state.profileCreated = true;
       if (!Array.isArray(state.cats)) state.cats = starterCats;
       for (const cat of state.cats) {
         normalizeCoatRecord(cat);
@@ -959,7 +965,7 @@
       $('#missingDate').value = dateKey(new Date());
       updateLocationDisplay();
       requestCurrentLocation();
-      if (navigator.geolocation?.watchPosition) navigator.geolocation.watchPosition(setLocation, handleLocationError, { enableHighAccuracy: true, maximumAge: 10000, timeout: 20000 });
+      if (!locationAccessError() && navigator.geolocation?.watchPosition) navigator.geolocation.watchPosition(setLocation, () => {}, { enableHighAccuracy: true, maximumAge: 10000, timeout: 20000 });
       scheduleDailyRefresh();
     }
     const initials = (name) => name.split(/\s+/).map((part) => part[0] || '').join('').slice(0, 2).toUpperCase();
@@ -1537,27 +1543,62 @@
       const button = $('#submitCat');
       if (button) button.disabled = !pendingImage || !hasFreshLocation();
     }
+    function locationAccessError() {
+      if (!window.isSecureContext) return 'GPS requires HTTPS. Open this site using its secure HTTPS address.';
+      if (!navigator.geolocation) return 'Location is unavailable in this browser. Open the site in Chrome or Safari.';
+      return '';
+    }
+    function locationErrorMessage(error) {
+      return locationAccessError() || ({
+        1: 'Location blocked. Allow location for this site in your browser settings, then tap Refresh GPS.',
+        2: 'Location unavailable. Turn on your phone’s Location Services and try again outdoors.',
+        3: 'GPS timed out. Check Location Services, move near a window or outdoors, then tap Refresh GPS.'
+      }[error?.code] || 'Could not get your location. Check Location Services and tap Refresh GPS.');
+    }
     function handleLocationError(error) {
       currentLocation = null;
       updateLocationDisplay();
-      const status = error?.code === 1 ? 'Location permission denied' : 'Could not get GPS fix';
-      if ($('#gpsStatus')) $('#gpsStatus').textContent = `${status} · retry to post`;
+      const status = locationErrorMessage(error);
+      if ($('#gpsStatus')) $('#gpsStatus').textContent = status;
       updateUploadSubmit();
       renderRecentSightings();
-      if ($('#matchReplyModal').classList.contains('open')) { $('#replyGpsStatus').textContent = `${status} · retry for a reply`; updateReplySubmit(); }
+      if ($('#replyGpsStatus')) $('#replyGpsStatus').textContent = status;
+      updateReplySubmit();
     }
     function requestCurrentLocation() {
-      if (!navigator.geolocation) {
-        currentLocation = null;
-        updateLocationDisplay();
-        if ($('#gpsStatus')) $('#gpsStatus').textContent = 'GPS unavailable in this browser';
-        updateUploadSubmit();
-        renderRecentSightings();
+      if (locationRequestPending) return;
+      if (locationAccessError()) {
+        handleLocationError();
         return;
       }
+      locationRequestPending = true;
+      for (const id of ['#gpsButton', '#replyGpsButton']) {
+        $(id).disabled = true;
+        $(id).setAttribute('aria-busy', 'true');
+      }
       $('#locationLabel').textContent = 'Locating…';
-      if ($('#gpsStatus')) $('#gpsStatus').textContent = 'Getting precise device location…';
-      navigator.geolocation.getCurrentPosition(setLocation, handleLocationError, { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 });
+      for (const id of ['#gpsStatus', '#replyGpsStatus']) $(id).textContent = 'Getting precise device location… Allow location when prompted.';
+      let finished = false;
+      const finish = (callback, result) => {
+        if (finished) return;
+        finished = true;
+        clearTimeout(timer);
+        locationRequestPending = false;
+        for (const id of ['#gpsButton', '#replyGpsButton']) {
+          $(id).disabled = false;
+          $(id).setAttribute('aria-busy', 'false');
+        }
+        callback(result);
+      };
+      // Permission prompts can outlast the browser's own GPS timeout.
+      const timer = setTimeout(() => finish(handleLocationError, { code: 3 }), 20000);
+      try {
+        navigator.geolocation.getCurrentPosition(
+          (position) => finish(setLocation, position),
+          (error) => finish(handleLocationError, error),
+          { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 }
+        );
+      } catch (error) { finish(handleLocationError, error); }
     }
     function setMapCurrent(location) {
       if (!leafletMap || !window.L) return;
@@ -1708,13 +1749,13 @@
     $('#missingCatClose').addEventListener('click', () => $('#missingCatModal').classList.remove('open'));
     $('#missingCatModal').addEventListener('click', (event) => { if (event.target === $('#missingCatModal')) $('#missingCatModal').classList.remove('open'); });
     $('#missingGpsButton').addEventListener('click', () => {
-      if (!navigator.geolocation) { $('#missingGpsStatus').textContent = 'GPS unavailable · use the area name'; return; }
+      if (locationAccessError()) { $('#missingGpsStatus').textContent = locationAccessError(); return; }
       $('#missingGpsStatus').textContent = 'Getting last-seen location…';
       navigator.geolocation.getCurrentPosition((position) => {
         setLocation(position);
         pendingMissingLocation = { lat: currentLocation.lat, lng: currentLocation.lng };
         $('#missingGpsStatus').textContent = `GPS pinned · ±${currentLocation.accuracy}m`;
-      }, () => { $('#missingGpsStatus').textContent = 'Location denied · area name only'; }, { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 });
+      }, (error) => { $('#missingGpsStatus').textContent = locationErrorMessage(error); }, { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 });
     });
     $('#missingCatList').addEventListener('click', (event) => {
       const callLink = event.target.closest('.missing-contact');
@@ -1881,9 +1922,7 @@
     });
     $('#profileSetupForm').addEventListener('submit', (event) => {
       event.preventDefault();
-      const name = $('#registeredName').value.trim();
-      if (!name) return;
-      state.name = name;
+      state.name = account.name;
       if (pendingProfileImage) state.profilePhoto = pendingProfileImage;
       state.profileCreated = true;
       recordActivity('profile', 'Catster profile created', 'Profile setup completed on this device.');
@@ -1922,9 +1961,9 @@
       showNotice(state.sharePins ? 'Your pins are visible on this device. Cross-user map sync needs an online account.' : 'Your pins are private again.');
     });
     $('#locateButton').addEventListener('click', () => {
-      if (!navigator.geolocation) { showNotice('Location is not available in this browser.'); return; }
-      showNotice('Finding your location…');
-      navigator.geolocation.getCurrentPosition((position) => { setLocation(position); showNotice('Your location is on the map.'); }, () => showNotice('Location permission was not granted.'), { enableHighAccuracy: true, timeout: 10000 });
+      if (locationAccessError()) { showNotice(locationAccessError()); return; }
+      showNotice('Finding your location… Allow location when prompted.');
+      requestCurrentLocation();
     });
     ['fatness', 'gangster'].forEach((id) => {
       $(`#${id}`).addEventListener('input', () => updateStarRating(id));

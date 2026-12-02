@@ -41,6 +41,10 @@ class AuthTest extends TestCase
         $this->assertNotSame('correct-horse', $user->password);
         $this->assertTrue(Hash::check('correct-horse', $user->password));
         $this->assertAuthenticatedAs($user);
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('<div class="profile-name" id="profileName">Mika Reyes</div>', false);
     }
 
     public function test_user_can_log_in_and_log_out(): void
