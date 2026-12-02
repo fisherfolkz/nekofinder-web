@@ -1,1 +1,1 @@
-{"version":2,"defects":{"Tests\\Feature\\HomePageTest::test_home_page_displays_the_catster_app":7},"times":{"Tests\\Feature\\HomePageTest::test_home_page_displays_the_catster_app":0.053}}
+{"version":2,"defects":{"Tests\\Feature\\HomePageTest::test_home_page_displays_the_catster_app":7},"times":{"Tests\\Feature\\HomePageTest::test_home_page_displays_the_catster_app":0.034}}
