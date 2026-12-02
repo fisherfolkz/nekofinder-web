@@ -6,7 +6,7 @@
     "keywords": ["laravel", "catster"],
     "license": "MIT",
     "require": {
-        "php": "^8.2",
+        "php": "^8.5",
         "laravel/framework": "^12.0",
         "laravel/tinker": "^2.10.1"
     },
@@ -43,7 +43,7 @@
         "post-create-project-cmd": [
             "@php artisan key:generate --ansi"
         ],
-        "dev": "@php artisan serve",
+        "dev": "@php artisan serve --host=0.0.0.0",
         "test": [
             "@php artisan config:clear --ansi",
             "@php artisan test"

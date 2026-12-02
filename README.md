@@ -4,7 +4,7 @@ Catster is a Laravel 12 website for browsing neighborhood cat sightings. The exi
 
 ## Requirements
 
-- PHP 8.2 or newer with the extensions required by Laravel
+- PHP 8.5 or later in the 8.x series, with the extensions required by Laravel
 - Composer
 
 ## Run locally
@@ -13,9 +13,15 @@ Catster is a Laravel 12 website for browsing neighborhood cat sightings. The exi
 composer install
 Copy-Item .env.example .env
 php artisan key:generate
-php artisan serve
+composer dev
 ```
 
-Open the URL printed by `php artisan serve` (normally `http://127.0.0.1:8000`).
+The development server listens on all network interfaces at port `8000`. Open the URL printed in the terminal on this PC. To use the app from a phone or another PC on the same Wi-Fi:
+
+1. Find this PC's local IPv4 address by running `ipconfig` and looking under the active Wi-Fi or Ethernet adapter.
+2. On the other device, open `http://<PC-IPv4-address>:8000` (for example, `http://192.168.1.25:8000`).
+3. If Windows Firewall prompts you, allow PHP on **Private networks**. If it does not prompt and the page cannot be reached, allow inbound TCP port `8000` on the **Private** network profile in Windows Defender Firewall.
+
+Both devices must be on the same local network; guest Wi-Fi or router client isolation may prevent them from connecting. This does not publish the app to the internet. User-created app data is stored in each browser, so it is not shared between devices.
 
 The application entry point is Laravel's `public/index.php`; the home page is served by `HomeController` and rendered from `resources/views/welcome.blade.php`. User-created app data remains local to the browser, as in the original demo.
