@@ -13,6 +13,8 @@ Catster is a Laravel 12 website for browsing neighborhood cat sightings. The exi
 composer install
 Copy-Item .env.example .env
 php artisan key:generate
+if (!(Test-Path database\database.sqlite)) { New-Item -ItemType File database\database.sqlite | Out-Null }
+php artisan migrate
 composer dev
 ```
 
@@ -24,4 +26,6 @@ The development server listens on all network interfaces at port `8000`. Open th
 
 Both devices must be on the same local network; guest Wi-Fi or router client isolation may prevent them from connecting. This does not publish the app to the internet. User-created app data is stored in each browser, so it is not shared between devices.
 
-The application entry point is Laravel's `public/index.php`; the home page is served by `HomeController` and rendered from `resources/views/welcome.blade.php`. User-created app data remains local to the browser, as in the original demo.
+The application entry point is Laravel's `public/index.php`; the home page is served by `HomeController` and rendered from `resources/views/welcome.blade.php`. Cat sightings, collections, and profile customizations remain local to each browser, as in the original demo.
+
+Users can register and log in before entering the app. Account records are stored in the configured database (SQLite by default), and passwords are hashed before they are saved. The SQLite database file is ignored by Git so local account data is not committed.

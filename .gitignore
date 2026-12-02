@@ -17,4 +17,5 @@
 /bootstrap/cache/*.php
 /.env
 /.phpunit.cache
+/database/*.sqlite
 /coverage

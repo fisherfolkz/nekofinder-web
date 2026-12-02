@@ -26,9 +26,13 @@
       --shadow: 0 18px 56px rgba(32, 54, 46, .10);
     }
     * { box-sizing: border-box; }
+    html { width: 100%; height: 100%; overflow: hidden; }
     body {
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
       margin: 0;
-      min-height: 100vh;
+      overflow: hidden;
       background-color: #e6eee8;
       background-image: radial-gradient(rgba(35,123,96,.12) .8px, transparent .8px);
       background-size: 15px 15px;
@@ -41,8 +45,10 @@
     button { color: inherit; cursor: pointer; }
     .app-shell {
       width: min(100%, 470px);
+      height: min(940px, 100vh);
       height: min(940px, 100dvh);
-      min-height: 650px;
+      min-height: 0;
+      max-height: 100dvh;
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -51,6 +57,7 @@
       box-shadow: var(--shadow);
     }
     .topbar {
+      flex: 0 0 auto;
       min-height: 72px;
       padding: max(13px, env(safe-area-inset-top)) 21px 12px;
       display: flex;
@@ -75,7 +82,9 @@
       font-size: 11px; font-weight: 700;
     }
     .area-switch svg { width: 14px; height: 14px; color: var(--green); }
-    main { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; }
+    .account-actions { display: flex; align-items: center; gap: 7px; }
+    .sign-out-button { padding: 8px 10px; border: 1px solid var(--line); border-radius: 20px; background: white; color: var(--ink); font-size: 11px; font-weight: 700; }
+    main { flex: 1 1 auto; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
     main::-webkit-scrollbar { display: none; }
     .screen { display: none; padding: 20px 19px 30px; animation: appear .22s ease-out; }
     .screen.active { display: block; }
@@ -297,15 +306,19 @@
     .field-guide-color-list { display: flex; flex-wrap: wrap; gap: 5px; }
     .field-guide-color { padding: 4px 7px; border: 1px solid #e5ebe5; border-radius: 7px; color: #617068; font-size: 9px; }
     .field-guide-color strong { margin-left: 3px; color: var(--green-dark); }
-    .coin-panel { display: flex; justify-content: space-between; align-items: center; margin: 2px 0 17px; padding: 13px 14px; border: 1px solid #eadcae; border-radius: 11px; background: #fff8df; }
+    .coin-panel { display: flex; justify-content: space-between; align-items: center; margin: 2px 0 19px; padding: 13px 14px; border: 1px solid #eadcae; border-radius: 11px; background: #fff8df; }
     .coin-title { font-size: 11px; font-weight: 800; }
     .coin-copy { margin-top: 2px; color: #887a4d; font-size: 9px; }
     .coin-balance { display: flex; align-items: center; gap: 5px; color: #80600e; font: 700 18px "Space Grotesk", sans-serif; }
-    .collectible-shelf { display: flex; flex-wrap: wrap; gap: 7px; min-height: 48px; margin: 10px 0 16px; }
-    .shelf-item { min-width: 62px; display: grid; place-items: center; gap: 2px; padding: 7px 8px; border: 1px solid #e8e4d7; border-radius: 10px; background: #fffdf6; }
-    .shelf-item span { font-size: 20px; }
-    .shelf-item small { color: #76766a; font-size: 8px; font-weight: 700; }
-    .shelf-empty { align-self: center; color: var(--muted); font-size: 10px; }
+    .collectible-display { margin: 0 0 24px; }
+    .collectible-shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; min-height: 88px; padding: 8px; border-radius: 12px; }
+    .collectible-shelf.has-collectibles { border: 1px solid #c9ab82; border-bottom: 8px solid #8e6744; background: linear-gradient(145deg, #f1e3cc, #dfc5a1); box-shadow: 0 3px 0 #755133; }
+    .shelf-slot { min-width: 0; min-height: 70px; display: grid; align-content: center; justify-items: center; gap: 3px; padding: 7px 5px; border: 1px dashed #d8ded5; border-radius: 9px; background: #fffefa; text-align: center; }
+    .shelf-slot.filled { border-style: solid; border-color: #e8e0d1; background: #fffdf7; box-shadow: 0 2px 5px #5b442219; }
+    .shelf-icon { font-size: 22px; line-height: 1; }
+    .shelf-slot strong { color: #405649; font-size: 9px; }
+    .shelf-slot small { max-width: 100%; color: #7a8279; font-size: 8px; line-height: 1.25; overflow-wrap: anywhere; }
+    .shelf-caption { margin: 9px 2px 0; color: var(--muted); font-size: 10px; }
     .shop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .shop-item { display: grid; grid-template-columns: 34px 1fr; gap: 8px; align-items: center; padding: 9px; border: 1px solid var(--line); border-radius: 10px; background: white; }
     .shop-icon { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 9px; background: #f3efe3; font-size: 19px; }
@@ -314,9 +327,9 @@
     .shop-buy { grid-column: 1 / -1; width: 100%; padding: 6px; border: 0; border-radius: 6px; background: var(--green); color: white; font-size: 9px; font-weight: 800; }
     .shop-buy:disabled { background: #edf0ec; color: #8d9991; cursor: not-allowed; }
     .registered-lock { color: #92a098; font: 9px "DM Mono", monospace; }
-    .setup-backdrop { display: none; position: absolute; inset: 0; z-index: 20; place-items: center; padding: 20px; background: #17252199; }
-    .setup-backdrop.open { display: grid; }
-    .setup-card { width: 100%; padding: 20px; border: 1px solid #e4e9e2; border-radius: 15px; background: var(--paper); box-shadow: var(--shadow); }
+    .profile-setup-card { margin: 0 0 16px; padding: 15px; border: 1px solid #dfe8df; border-radius: 13px; background: #f0f7f1; }
+    .profile-setup-card[hidden] { display: none; }
+    .setup-card { width: 100%; }
     .setup-photo { display: flex; align-items: center; gap: 11px; margin-top: 14px; }
     .setup-photo img { width: 52px; height: 52px; border-radius: 14px; object-fit: cover; background: var(--mint); }
     .setup-photo label { color: var(--green); font-size: 10px; font-weight: 800; cursor: pointer; }
@@ -351,13 +364,19 @@
     .achievement.locked { opacity: .53; filter: grayscale(1); }
     .achievement strong { display: block; font-size: 10px; }
     .achievement small { color: var(--muted); font-size: 9px; }
-    .activity-list { display: grid; gap: 8px; margin-top: 10px; }
+    .activity-panel { margin: 0 0 22px; padding: 14px; border: 1px solid var(--line); border-radius: 13px; background: #fff; }
+    .activity-panel-heading { display: flex; justify-content: space-between; align-items: start; gap: 10px; }
+    .activity-panel-heading h2 { margin: 4px 0 0; }
+    .activity-panel-copy { margin: 5px 0 0; color: var(--muted); font-size: 10px; }
+    .activity-list { display: grid; gap: 8px; margin-top: 12px; }
     .activity-item { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 9px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: white; }
     .activity-icon { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 9px; background: #eef5ef; font-size: 15px; }
     .activity-title { font-size: 10px; font-weight: 800; }
     .activity-detail { margin-top: 3px; color: #64736a; font-size: 9px; line-height: 1.4; overflow-wrap: anywhere; }
     .activity-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 8px; margin-top: 6px; color: #8b9790; font: 8px "DM Mono", monospace; }
     .activity-reward { color: var(--green-dark); font-weight: 700; }
+    .activity-more { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 10px; border: 1px solid #dce8dd; border-radius: 9px; background: #f0f7f1; color: var(--green-dark); font-size: 10px; font-weight: 800; }
+    .activity-more span { color: var(--muted); font-size: 9px; font-weight: 600; }
     .profile-footer { margin-top: 20px; color: #4e5e56; text-align: center; font: 9px/1.45 "DM Mono", monospace; letter-spacing: .04em; }
     .profile-footer p { margin: 3px 0 0; }
     .profile-data-note { margin: 8px 0 0; color: #788681; font-size: 9px; text-align: center; }
@@ -409,10 +428,16 @@
     .subtle-line { display: flex; align-items: center; gap: 8px; margin: 14px 0 10px; color: #89968e; font: 9px "DM Mono", monospace; }
     .subtle-line:after { content: ""; height: 1px; background: var(--line); flex: 1; }
     @media (min-width: 600px) {
-      .app-shell { height: min(900px, calc(100dvh - 44px)); min-height: 680px; border: 5px solid white; border-radius: 29px; }
+      .app-shell { height: min(900px, calc(100dvh - 44px)); min-height: 0; max-height: calc(100dvh - 44px); border: 5px solid white; border-radius: 29px; }
       .topbar { border-radius: 23px 23px 0 0; }
       .bottom-nav { border-radius: 0 0 23px 23px; }
       .map-card { height: 334px; }
+    }
+    @media (max-width: 380px) {
+      .screen { padding-right: 14px; padding-left: 14px; }
+      .activity-panel { padding: 11px; }
+      .collectible-shelf { gap: 5px; padding: 6px; }
+      .shelf-slot { padding-right: 3px; padding-left: 3px; }
     }
     @media (max-height: 720px) {
       .topbar { min-height: 63px; }
@@ -428,7 +453,13 @@
         <div class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10 5 4l5 3a8 8 0 0 1 4 0l5-3 1 6a8 8 0 1 1-16 0Z"/><path d="M9 12h.01M15 12h.01M9 16c1.7 1.3 4.3 1.3 6 0"/></svg></div>
         <div><div class="brand-name">catster</div><div class="brand-sub">your neighborhood cats</div></div>
       </div>
-      <div class="area-switch" aria-live="polite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span id="locationLabel">Locating…</span></div>
+      <div class="account-actions">
+        <div class="area-switch" aria-live="polite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span id="locationLabel">Locating…</span></div>
+        <form method="POST" action="{{ route('logout') }}">
+          @csrf
+          <button class="sign-out-button" type="submit">Log out</button>
+        </form>
+      </div>
     </header>
     <main id="mainContent">
       <section class="screen active" id="screen-map" aria-label="Map">
@@ -510,17 +541,32 @@
       </section>
       <section class="screen" id="screen-profile" aria-label="Your account">
         <div class="eyebrow">Your little corner of the internet</div>
+        <div class="profile-setup-card" id="profileSetup" hidden>
+          <form class="setup-card" id="profileSetupForm">
+            <div class="eyebrow">First things first</div><h2 id="setupTitle" style="margin-top:5px">Make your catster profile</h2><p class="subcopy">Choose a name for your neighborhood field notes.</p>
+            <label class="field-label" for="registeredName">REGISTERED NAME</label><input class="field" id="registeredName" maxlength="24" required value="Mika Reyes" autocomplete="name">
+            <div class="setup-photo"><img id="setupPhotoPreview" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" alt="Profile photo preview"><label for="setupPhotoInput">Add a profile photo<input id="setupPhotoInput" type="file" accept="image/*"></label></div>
+            <p class="setup-note">Your registered name is fixed after setup. You can update your profile photo later.</p>
+            <button class="submit-button" type="submit" style="margin-top:16px">Create profile</button>
+          </form>
+        </div>
         <div class="profile-head"><div class="profile-photo-wrap"><img class="profile-avatar" id="profileAvatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=85" alt="Profile portrait"><label class="profile-photo-button" for="profilePhotoInput" title="Change profile photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h-4L8 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-4z"/><circle cx="12" cy="13" r="3"/></svg></label><input class="profile-photo-input" id="profilePhotoInput" type="file" accept="image/*" aria-label="Choose profile photo"></div><div><div class="profile-name" id="profileName">Mika Reyes</div><div class="moniker" id="profileMoniker">🍊 Orange Cat Enthusiast</div><div class="profile-location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span id="profileLocation">Location permission needed</span></div></div></div>
         <div class="level-panel"><div class="level-top"><div><div class="eyebrow">Neighborhood explorer</div><h2 id="levelName" style="margin-top:4px">Level 1 · Cat Curious</h2></div><span class="level-badge" id="levelBadge">LVL 01</span></div><div class="xp-copy" id="xpCopy" style="margin-top:12px">0 / 100 XP to next level</div><div class="xp-track"><div class="xp-fill" id="xpFill" style="width:0%"></div></div><div class="level-foot"><span id="levelBand">LEVELS 1–10</span><span id="nextLevel">LEVEL 2</span></div><details class="level-catalog" id="levelCatalogDisclosure"><summary>Browse all 100 levels & XP targets</summary><div class="level-catalog-list" id="levelCatalog"></div></details></div>
         <div class="profile-stats"><div class="profile-stat"><strong id="profileCats">0</strong><span>cats found</span></div><div class="profile-stat"><strong id="profileXp">0</strong><span>total XP</span></div><div class="profile-stat"><strong id="profileAreas">0</strong><span>areas visited</span></div></div>
+        <section class="activity-panel" aria-labelledby="activityTitle">
+          <div class="activity-panel-heading"><div><div class="eyebrow">Your account history</div><h2 id="activityTitle">Notifications</h2></div></div>
+          <p class="activity-panel-copy">Latest updates first. Click more to see older notifications.</p>
+          <div class="activity-list" id="activityList" aria-live="polite"></div>
+        </section>
         <div class="collection-breakdown"><div class="section-heading"><div><div class="eyebrow">Your field guide</div><h2 style="margin-top:4px">Cat collection</h2></div></div><p class="breakdown-note">Your posted cats, grouped by the <a href="https://cats.com/guide-to-cat-fur" target="_blank" rel="noreferrer">Cats.com coat-pattern guide</a>.</p><div class="breakdown-chart"><div class="pie-chart" id="catPieChart" role="img" aria-label="Your cat collection breakdown"><div class="pie-total"><span id="pieTotal">0</span><small>spotted</small></div></div><div class="chart-legend" id="catBreakdownLegend"></div></div><div class="field-guide-colors"><h3>Fur colors collected</h3><div class="field-guide-color-list" id="catColorLegend"></div></div></div>
         <div class="section-heading"><div><div class="eyebrow">Little treasures</div><h2 style="margin-top:4px">Profile shelf</h2></div></div>
         <div class="coin-panel"><div><div class="coin-title">Neighborhood coins</div><div class="coin-copy">New cats and completed challenges pay out.</div></div><div class="coin-balance">🪙 <span id="coinBalance">0</span></div></div>
-        <div class="collectible-shelf" id="collectibleShelf"></div>
+        <div class="collectible-display">
+          <div class="collectible-shelf" id="collectibleShelf" aria-label="Beds, scratchers, and toys collected"></div>
+          <p class="shelf-caption" id="shelfCaption"></p>
+        </div>
         <div class="section-heading"><div><div class="eyebrow">Beds, scratchers & toys</div><h2 style="margin-top:4px">Cat corner shop</h2></div></div>
         <div class="shop-grid" id="shopGrid"></div>
-        <div class="section-heading"><div><div class="eyebrow">Your account history</div><h2 style="margin-top:4px">Notifications</h2><p class="subcopy">Permanent activity archive · newest first</p></div></div>
-        <div class="activity-list" id="activityList" aria-live="polite"></div>
         <div class="profile-footer">CATSTERS: YOUR NEIGHBORHOOD CATS SYSTEM<p>MADE FOR CAT LOVERS, BY CAT LOVERS</p></div>
         <p class="profile-data-note">Photos and profile items are saved on this device. GPS is refreshed for each sighting.</p>
       </section>
@@ -532,15 +578,6 @@
       <button class="nav-item" data-screen="cats" aria-label="Cat collection"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10 5 4l5 3a8 8 0 0 1 4 0l5-3 1 6a8 8 0 1 1-16 0Z"/><path d="M9 12h.01M15 12h.01M9 16c1.7 1.3 4.3 1.3 6 0"/></svg><span>Cats</span></button>
       <button class="nav-item" data-screen="leaderboard" aria-label="Leaderboard and quests"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 21h8m-4-4v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 7H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4"/></svg><span>Ranks</span></button>
     </nav>
-    <div class="setup-backdrop" id="profileSetup" role="dialog" aria-modal="true" aria-labelledby="setupTitle">
-      <form class="setup-card" id="profileSetupForm">
-        <div class="eyebrow">First things first</div><h2 id="setupTitle" style="margin-top:5px">Make your catster profile</h2><p class="subcopy">Choose a name for your neighborhood field notes.</p>
-        <label class="field-label" for="registeredName">REGISTERED NAME</label><input class="field" id="registeredName" maxlength="24" required value="Mika Reyes" autocomplete="name">
-        <div class="setup-photo"><img id="setupPhotoPreview" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" alt="Profile photo preview"><label for="setupPhotoInput">Add a profile photo<input id="setupPhotoInput" type="file" accept="image/*"></label></div>
-        <p class="setup-note">Your registered name is fixed after setup. You can update your profile photo later.</p>
-        <button class="submit-button" type="submit" style="margin-top:16px">Create profile</button>
-      </form>
-    </div>
     <div class="modal-backdrop" id="uploadModal" role="dialog" aria-modal="true" aria-labelledby="uploadTitle">
       <form class="sheet" id="uploadForm">
         <div class="sheet-handle"></div>
@@ -640,20 +677,25 @@
       return { number, name, xp, group: group.title };
     }));
     const shopItems = [
-      { id: 'black-cave-bed', name: 'Black Velvet Cat Cave', icon: '🛏️', cost: 35, colors: ['Black'], familiarity: 3 },
-      { id: 'blue-smoke-scratcher', name: 'Blue Smoke Scratching Post', icon: '🪵', cost: 40, patterns: ['Smoke'], familiarity: 3 },
-      { id: 'red-catnip-mouse', name: 'Red Catnip Mouse', icon: '🐁', cost: 40, colors: ['Orange (red)'], familiarity: 3 },
-      { id: 'tilapia-kicker-fish', name: 'Tabby Kicker Fish', icon: '🐟', cost: 45, patterns: ['Tabby'], familiarity: 3 },
-      { id: 'cream-window-bed', name: 'Cream Cloud Window Bed', icon: '☁️', cost: 50, colors: ['Cream'], familiarity: 3 },
-      { id: 'tortie-play-tunnel', name: 'Tortoiseshell Play Tunnel', icon: '🌀', cost: 55, patterns: ['Tortoiseshell', 'Calico'], familiarity: 3 },
-      { id: 'blue-cream-mice', name: 'Blue-Cream Plush Mice', icon: '🐭', cost: 65, colors: ['Blue-Cream'], familiarity: 3 },
-      { id: 'silver-tabby-scratch-pad', name: 'Silver Tabby Scratch Pad', icon: '🐾', cost: 65, patterns: ['Tabby'], colors: ['Silver'], familiarity: 3 },
-      { id: 'bicolor-hideout', name: 'Bicolor Hideout Tunnel', icon: '🎪', cost: 70, patterns: ['Bicolor'], familiarity: 3 },
-      { id: 'felt-catnip-mouse', name: 'Catnip Felt Mouse', icon: '🐭', cost: 30 },
-      { id: 'crinkle-ball-trio', name: 'Crinkle Ball Trio', icon: '🧶', cost: 40 },
-      { id: 'corrugated-scratcher', name: 'Corrugated Cardboard Scratcher', icon: '📦', cost: 75 },
-      { id: 'donut-nap-bed', name: 'Donut Nap Bed', icon: '🛌', cost: 85 },
-      { id: 'feather-fishing-wand', name: 'Feather Fishing Wand', icon: '🪶', cost: 55 }
+      { id: 'black-cave-bed', name: 'Black Velvet Cat Cave', icon: '🛏️', category: 'bed', cost: 35, colors: ['Black'], familiarity: 3 },
+      { id: 'blue-smoke-scratcher', name: 'Blue Smoke Scratching Post', icon: '🪵', category: 'scratcher', cost: 40, patterns: ['Smoke'], familiarity: 3 },
+      { id: 'red-catnip-mouse', name: 'Red Catnip Mouse', icon: '🐁', category: 'toy', cost: 40, colors: ['Orange (red)'], familiarity: 3 },
+      { id: 'tilapia-kicker-fish', name: 'Tabby Kicker Fish', icon: '🐟', category: 'toy', cost: 45, patterns: ['Tabby'], familiarity: 3 },
+      { id: 'cream-window-bed', name: 'Cream Cloud Window Bed', icon: '☁️', category: 'bed', cost: 50, colors: ['Cream'], familiarity: 3 },
+      { id: 'tortie-play-tunnel', name: 'Tortoiseshell Play Tunnel', icon: '🌀', category: 'toy', cost: 55, patterns: ['Tortoiseshell', 'Calico'], familiarity: 3 },
+      { id: 'blue-cream-mice', name: 'Blue-Cream Plush Mice', icon: '🐭', category: 'toy', cost: 65, colors: ['Blue-Cream'], familiarity: 3 },
+      { id: 'silver-tabby-scratch-pad', name: 'Silver Tabby Scratch Pad', icon: '🐾', category: 'scratcher', cost: 65, patterns: ['Tabby'], colors: ['Silver'], familiarity: 3 },
+      { id: 'bicolor-hideout', name: 'Bicolor Hideout Tunnel', icon: '🎪', category: 'toy', cost: 70, patterns: ['Bicolor'], familiarity: 3 },
+      { id: 'felt-catnip-mouse', name: 'Catnip Felt Mouse', icon: '🐭', category: 'toy', cost: 30 },
+      { id: 'crinkle-ball-trio', name: 'Crinkle Ball Trio', icon: '🧶', category: 'toy', cost: 40 },
+      { id: 'corrugated-scratcher', name: 'Corrugated Cardboard Scratcher', icon: '📦', category: 'scratcher', cost: 75 },
+      { id: 'donut-nap-bed', name: 'Donut Nap Bed', icon: '🛌', category: 'bed', cost: 85 },
+      { id: 'feather-fishing-wand', name: 'Feather Fishing Wand', icon: '🪶', category: 'toy', cost: 55 }
+    ];
+    const shelfCategories = [
+      { id: 'bed', label: 'Beds', icon: '🛏️' },
+      { id: 'scratcher', label: 'Scratchers', icon: '🪵' },
+      { id: 'toy', label: 'Toys', icon: '🧸' }
     ];
     const coatPatterns = [
       { name: 'Solid', rarity: 'Common', level: 1, xp: 25, color: '#55b6cf', description: 'One consistent coat color; small white patches may still appear.', imageFile: 'The Bombay Cat.jpg', fact: 'A solid-looking cat can still have a few white hairs or a small white patch.', factSource: 'Cats.com guide to cat fur' },
@@ -695,6 +737,7 @@
     let state = { ...defaultState };
     let database = null;
     let hasActivityHistory = false;
+    let visibleActivityCount = 3;
     if (!Array.isArray(state.cats)) state.cats = starterCats;
     if (!Array.isArray(state.completed)) state.completed = [];
     let pendingImage = '';
@@ -738,13 +781,24 @@
       const activities = [...state.activities].sort((first, second) =>
         (Date.parse(second.occurredAt || '') || 0) - (Date.parse(first.occurredAt || '') || 0)
       );
-      $('#activityList').innerHTML = activities.length ? activities.map((activity) => {
+      if (!activities.length) {
+        $('#activityList').innerHTML = '<div class="empty-state">Your activity history will appear here as you post cats and earn achievements.</div>';
+        return;
+      }
+
+      const visibleActivities = activities.slice(0, visibleActivityCount);
+      const activityMarkup = visibleActivities.map((activity) => {
         const rewards = [
           Number(activity.xp) > 0 ? `+${Number(activity.xp)} XP` : '',
           Number(activity.coins) > 0 ? `+${Number(activity.coins)} coins` : ''
         ].filter(Boolean).join(' · ');
         return `<article class="activity-item"><div class="activity-icon" aria-hidden="true">${activityIcons[activity.kind] || '🐾'}</div><div><div class="activity-title">${esc(activity.title)}</div><div class="activity-detail">${esc(activity.detail)}</div><div class="activity-meta"><time>${esc(activityTimeLabel(activity))}</time>${rewards ? `<span class="activity-reward">${esc(rewards)}</span>` : ''}</div></div></article>`;
-      }).join('') : '<div class="empty-state">Your activity history will appear here as you post cats and earn achievements.</div>';
+      });
+      const olderCount = activities.length - visibleActivities.length;
+      if (olderCount > 0) {
+        activityMarkup.push(`<button class="activity-more" type="button" data-activity-more aria-label="Show older notifications">Click more<span>${olderCount} older</span></button>`);
+      }
+      $('#activityList').innerHTML = activityMarkup.join('');
     }
     function coatPhotoUrl(file, width) {
       return `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file)}?width=${width}`;
@@ -904,7 +958,6 @@
       render();
       $('#missingDate').value = dateKey(new Date());
       updateLocationDisplay();
-      if (!state.profileCreated) $('#profileSetup').classList.add('open');
       requestCurrentLocation();
       if (navigator.geolocation?.watchPosition) navigator.geolocation.watchPosition(setLocation, handleLocationError, { enableHighAccuracy: true, maximumAge: 10000, timeout: 20000 });
       scheduleDailyRefresh();
@@ -1334,8 +1387,23 @@
     function renderShop() {
       const owned = new Set(state.ownedCollectibles);
       $('#coinBalance').textContent = Number(state.coins || 0).toLocaleString();
-      const ownedItems = shopItems.filter((item) => owned.has(item.id));
-      $('#collectibleShelf').innerHTML = ownedItems.length ? ownedItems.map((item) => `<div class="shelf-item" title="${esc(item.name)}"><span>${item.icon}</span><small>${esc(item.name)}</small></div>`).join('') : '<span class="shelf-empty">Your shelf is waiting for its first treasure.</span>';
+      const ownedItems = state.ownedCollectibles
+        .map((id) => shopItems.find((item) => item.id === id))
+        .filter(Boolean);
+      $('#collectibleShelf').classList.toggle('has-collectibles', ownedItems.length > 0);
+      $('#collectibleShelf').innerHTML = shelfCategories.map((category) => {
+        const categoryItems = ownedItems.filter((item) => item.category === category.id);
+        const latestItem = categoryItems[categoryItems.length - 1];
+        const slotDescription = categoryItems.length === 0
+          ? 'Empty display spot'
+          : categoryItems.length === 1
+            ? latestItem.name
+            : `${categoryItems.length} collected`;
+        return `<div class="shelf-slot ${latestItem ? 'filled' : ''}" title="${esc(categoryItems.map((item) => item.name).join(', ') || slotDescription)}"><span class="shelf-icon">${latestItem ? latestItem.icon : category.icon}</span><strong>${esc(category.label)}</strong><small>${esc(slotDescription)}</small></div>`;
+      }).join('');
+      $('#shelfCaption').textContent = ownedItems.length
+        ? `${ownedItems.length} treasure${ownedItems.length === 1 ? '' : 's'} collected.`
+        : 'Three display spots are ready for beds, scratchers, and toys you earn.';
       $('#shopGrid').innerHTML = shopItems.map((item) => {
         const isOwned = owned.has(item.id);
         const canAfford = Number(state.coins || 0) >= item.cost;
@@ -1419,6 +1487,7 @@
       $('#profileAvatar').src = state.profilePhoto || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=85';
       $('#setupPhotoPreview').src = state.profilePhoto || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80';
       $('#registeredName').value = state.name;
+      $('#profileSetup').hidden = state.profileCreated;
       $('#profileLocation').textContent = currentLocation ? neighborhoodFromLocation(currentLocation) : 'Location permission needed';
       $('#sharePinsToggle').setAttribute('aria-checked', String(state.sharePins));
       $('#sharePinsLabel').textContent = state.sharePins ? 'Sharing my pins' : 'My pins private';
@@ -1590,6 +1659,11 @@
       document.querySelectorAll('.nav-item[data-screen]').forEach((item) => item.classList.toggle('active', item === button));
       $('#mainContent').scrollTop = 0;
     }));
+    $('#activityList').addEventListener('click', (event) => {
+      if (!event.target.closest('[data-activity-more]')) return;
+      visibleActivityCount += 3;
+      renderActivities();
+    });
     document.querySelectorAll('[data-quest-period]').forEach((button) => button.addEventListener('click', () => {
       activeQuestPeriod = button.dataset.questPeriod;
       renderQuests();
@@ -1814,7 +1888,6 @@
       state.profileCreated = true;
       recordActivity('profile', 'Catster profile created', 'Profile setup completed on this device.');
       pendingProfileImage = '';
-      $('#profileSetup').classList.remove('open');
       render();
       showNotice('Profile created. Welcome to the neighborhood.');
     });
