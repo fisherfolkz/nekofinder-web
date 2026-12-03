@@ -450,8 +450,8 @@
   <div class="app-shell">
     <header class="topbar">
       <div class="brand">
-        <div class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10 5 4l5 3a8 8 0 0 1 4 0l5-3 1 6a8 8 0 1 1-16 0Z"/><path d="M9 12h.01M15 12h.01M9 16c1.7 1.3 4.3 1.3 6 0"/></svg></div>
-        <div><div class="brand-name">catster</div><div class="brand-sub">your neighborhood cats</div></div>
+        <div class="brand-mark" style="background:linear-gradient(135deg,#1d6b53 0%,#2b8a6b 55%,#e06c4f 100%);box-shadow:0 6px 16px rgba(29,107,83,.28)"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16 4C11.2 4 7.5 7.4 7.5 12.1c0 5.3 6.2 12.4 7.9 14.3.3.3.9.3 1.2 0 1.7-1.9 7.9-9 7.9-14.3C24.5 7.4 20.8 4 16 4Z" fill="rgba(255,255,255,0.18)" stroke="#fff" stroke-width="1.8"/><path d="M10.5 11.2 11.4 7.5l3 2.1a5.2 5.2 0 0 1 3.2 0l3-2.1.9 3.7a5.3 5.3 0 0 1-11 0Z" fill="#fff"/><circle cx="14" cy="12.2" r="1" fill="#1d6b53"/><circle cx="18" cy="12.2" r="1" fill="#1d6b53"/><path d="M15 14.2c.6.6 1.4.6 2 0" stroke="#1d6b53" stroke-width="1.3" stroke-linecap="round"/><circle cx="24.5" cy="7.5" r="2.2" fill="#ffd166"/></svg></div>
+        <div><div class="brand-name" style="letter-spacing:.04em;font-weight:800">NEKOFINDER</div><div class="brand-sub">your neighborhood cats</div></div>
       </div>
       <div class="account-actions">
         <div class="area-switch" aria-live="polite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span id="locationLabel">Locating…</span></div>
@@ -543,7 +543,7 @@
         <div class="eyebrow">Your little corner of the internet</div>
         <div class="profile-setup-card" id="profileSetup" hidden>
           <form class="setup-card" id="profileSetupForm">
-            <div class="eyebrow">First things first</div><h2 id="setupTitle" style="margin-top:5px">Make your catster profile</h2><p class="subcopy">Choose a name for your neighborhood field notes.</p>
+            <div class="eyebrow">First things first</div><h2 id="setupTitle" style="margin-top:5px">Make your NekoFinder profile</h2><p class="subcopy">Choose a name for your neighborhood field notes.</p>
             <label class="field-label" for="registeredName">REGISTERED NAME</label><input class="field" id="registeredName" maxlength="100" readonly value="{{ $account['name'] }}" autocomplete="name">
             <div class="setup-photo"><img id="setupPhotoPreview" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" alt="Profile photo preview"><label for="setupPhotoInput">Add a profile photo<input id="setupPhotoInput" type="file" accept="image/*"></label></div>
             <p class="setup-note">Your registered name is fixed after setup. You can update your profile photo later.</p>
@@ -558,7 +558,7 @@
           <p class="activity-panel-copy">Latest updates first. Click more to see older notifications.</p>
           <div class="activity-list" id="activityList" aria-live="polite"></div>
         </section>
-        <div class="collection-breakdown"><div class="section-heading"><div><div class="eyebrow">Your field guide</div><h2 style="margin-top:4px">Cat collection</h2></div></div><p class="breakdown-note">Your posted cats, grouped by the <a href="https://cats.com/guide-to-cat-fur" target="_blank" rel="noreferrer">Cats.com coat-pattern guide</a>.</p><div class="breakdown-chart"><div class="pie-chart" id="catPieChart" role="img" aria-label="Your cat collection breakdown"><div class="pie-total"><span id="pieTotal">0</span><small>spotted</small></div></div><div class="chart-legend" id="catBreakdownLegend"></div></div><div class="field-guide-colors"><h3>Fur colors collected</h3><div class="field-guide-color-list" id="catColorLegend"></div></div></div>
+        <div class="collection-breakdown"><div class="section-heading"><div><div class="eyebrow">Your field guide</div><h2 style="margin-top:4px">Cat collection</h2></div></div><p class="breakdown-note">Your posted cats, grouped by the <a href="https://cats.com/guide-to-cat-fur" target="_blank" rel="noreferrer">Cats.com coat-pattern guide</a>.</p><div class="breakdown-chart"><div class="pie-chart" id="catPieChart" role="img" aria-label="Your cat collection breakdown"><div class="pie-total"><span id="pieTotal">0</span><small>spotted</small></div></div><div class="chart-legend" id="catBreakdownLegend"></div></div></div>
         <div class="section-heading"><div><div class="eyebrow">Little treasures</div><h2 style="margin-top:4px">Profile shelf</h2></div></div>
         <div class="coin-panel"><div><div class="coin-title">Neighborhood coins</div><div class="coin-copy">New cats and completed challenges pay out.</div></div><div class="coin-balance">🪙 <span id="coinBalance">0</span></div></div>
         <div class="collectible-display">
@@ -567,7 +567,7 @@
         </div>
         <div class="section-heading"><div><div class="eyebrow">Beds, scratchers & toys</div><h2 style="margin-top:4px">Cat corner shop</h2></div></div>
         <div class="shop-grid" id="shopGrid"></div>
-        <div class="profile-footer">CATSTERS: YOUR NEIGHBORHOOD CATS SYSTEM<p>MADE FOR CAT LOVERS, BY CAT LOVERS</p></div>
+        <div class="profile-footer">NEKOFINDER: YOUR NEIGHBORHOOD CATS SYSTEM<p>MADE FOR CAT LOVERS, BY CAT LOVERS</p></div>
         <p class="profile-data-note">Photos and profile items are saved on this device. GPS is refreshed for each sighting.</p>
       </section>
     </main>
@@ -674,23 +674,27 @@
       const number = groupIndex * 10 + nameIndex + 1;
       const progress = number - 1;
       const xp = Math.round(40 * progress + 0.6 * progress * progress);
-      return { number, name, xp, group: group.title };
+      const coins = number === 1 ? 0 : Math.max(2, Math.floor(number / 4) + 2);
+      return { number, name, xp, coins, group: group.title };
     }));
     const shopItems = [
-      { id: 'black-cave-bed', name: 'Black Velvet Cat Cave', icon: '🛏️', category: 'bed', cost: 35, colors: ['Black'], familiarity: 3 },
-      { id: 'blue-smoke-scratcher', name: 'Blue Smoke Scratching Post', icon: '🪵', category: 'scratcher', cost: 40, patterns: ['Smoke'], familiarity: 3 },
-      { id: 'red-catnip-mouse', name: 'Red Catnip Mouse', icon: '🐁', category: 'toy', cost: 40, colors: ['Orange (red)'], familiarity: 3 },
-      { id: 'tilapia-kicker-fish', name: 'Tabby Kicker Fish', icon: '🐟', category: 'toy', cost: 45, patterns: ['Tabby'], familiarity: 3 },
-      { id: 'cream-window-bed', name: 'Cream Cloud Window Bed', icon: '☁️', category: 'bed', cost: 50, colors: ['Cream'], familiarity: 3 },
-      { id: 'tortie-play-tunnel', name: 'Tortoiseshell Play Tunnel', icon: '🌀', category: 'toy', cost: 55, patterns: ['Tortoiseshell', 'Calico'], familiarity: 3 },
-      { id: 'blue-cream-mice', name: 'Blue-Cream Plush Mice', icon: '🐭', category: 'toy', cost: 65, colors: ['Blue-Cream'], familiarity: 3 },
-      { id: 'silver-tabby-scratch-pad', name: 'Silver Tabby Scratch Pad', icon: '🐾', category: 'scratcher', cost: 65, patterns: ['Tabby'], colors: ['Silver'], familiarity: 3 },
-      { id: 'bicolor-hideout', name: 'Bicolor Hideout Tunnel', icon: '🎪', category: 'toy', cost: 70, patterns: ['Bicolor'], familiarity: 3 },
-      { id: 'felt-catnip-mouse', name: 'Catnip Felt Mouse', icon: '🐭', category: 'toy', cost: 30 },
-      { id: 'crinkle-ball-trio', name: 'Crinkle Ball Trio', icon: '🧶', category: 'toy', cost: 40 },
-      { id: 'corrugated-scratcher', name: 'Corrugated Cardboard Scratcher', icon: '📦', category: 'scratcher', cost: 75 },
-      { id: 'donut-nap-bed', name: 'Donut Nap Bed', icon: '🛌', category: 'bed', cost: 85 },
-      { id: 'feather-fishing-wand', name: 'Feather Fishing Wand', icon: '🪶', category: 'toy', cost: 55 }
+      { id: 'bronze-bed', name: 'Bronze Cozy Bed', icon: '🛏️', category: 'bed', tier: 'Bronze', cost: 8 },
+      { id: 'silver-bed', name: 'Silver Plush Bed', icon: '🛏️', category: 'bed', tier: 'Silver', cost: 18, requires: 'bronze-bed' },
+      { id: 'gold-bed', name: 'Gold Velvet Bed', icon: '🛏️', category: 'bed', tier: 'Gold', cost: 35, requires: 'silver-bed' },
+      { id: 'platinum-bed', name: 'Platinum Royal Bed', icon: '🛏️', category: 'bed', tier: 'Platinum', cost: 60, requires: 'gold-bed' },
+      { id: 'bronze-scratcher', name: 'Bronze Sisal Scratcher', icon: '🪵', category: 'scratcher', tier: 'Bronze', cost: 10 },
+      { id: 'silver-scratcher', name: 'Silver Tower Scratcher', icon: '🪵', category: 'scratcher', tier: 'Silver', cost: 20, requires: 'bronze-scratcher' },
+      { id: 'gold-scratcher', name: 'Gold Cedar Scratcher', icon: '🪵', category: 'scratcher', tier: 'Gold', cost: 38, requires: 'silver-scratcher' },
+      { id: 'platinum-scratcher', name: 'Platinum Cat Tree', icon: '🪵', category: 'scratcher', tier: 'Platinum', cost: 65, requires: 'gold-scratcher' },
+      { id: 'bronze-toy', name: 'Bronze Catnip Pouch', icon: '🌿', category: 'toy', tier: 'Bronze', cost: 6 },
+      { id: 'silver-toy', name: 'Silver Feather Wand', icon: '🪶', category: 'toy', tier: 'Silver', cost: 15, requires: 'bronze-toy' },
+      { id: 'gold-toy', name: 'Gold Plush Mouse', icon: '🐭', category: 'toy', tier: 'Gold', cost: 30, requires: 'silver-toy' },
+      { id: 'platinum-toy', name: 'Platinum Play Tunnel', icon: '🎪', category: 'toy', tier: 'Platinum', cost: 55, requires: 'gold-toy' },
+      { id: 'yarn-ball', name: 'Cozy Yarn Ball', icon: '🧶', category: 'toy', tier: 'Bronze', cost: 7 },
+      { id: 'kicker-fish', name: 'Catnip Kicker Fish', icon: '🐟', category: 'toy', tier: 'Silver', cost: 14, requires: 'yarn-ball' },
+      { id: 'bell-collar', name: 'Jingle Bell Collar', icon: '🔔', category: 'toy', tier: 'Gold', cost: 24, requires: 'kicker-fish' },
+      { id: 'ceramic-bowl', name: 'Ceramic Whisker Bowl', icon: '🥣', category: 'bed', tier: 'Bronze', cost: 9 },
+      { id: 'grooming-brush', name: 'Soft Grooming Brush', icon: '🧴', category: 'scratcher', tier: 'Bronze', cost: 11 }
     ];
     const shelfCategories = [
       { id: 'bed', label: 'Beds', icon: '🛏️' },
@@ -734,13 +738,16 @@
       'Other public corner': { moniker: 'Corner Regular', name: 'Corner Regular' }
     };
     const account = {{ Illuminate\Support\Js::from($account) }};
+    const initialCats = {{ Illuminate\Support\Js::from($initialCats ?? []) }};
+    const initialAchievements = {{ Illuminate\Support\Js::from($initialAchievements ?? []) }};
+    const csrfToken = {{ Illuminate\Support\Js::from(csrf_token()) }};
     const storageKey = `catster-state:${account.id}`;
-    const defaultState = { cats: starterCats, missingCats: [], activities: [], xp: 0, coins: 0, name: account.name, profileCreated: true, profilePhoto: '', sharePins: false, ownedCollectibles: [], completed: [], claimed: [], customArea: '' };
+    const defaultState = { cats: initialCats, missingCats: [], activities: [], xp: 0, coins: 0, name: account.name, profileCreated: true, profilePhoto: '', sharePins: false, ownedCollectibles: [], completed: [], claimed: [], customArea: '' };
     let state = { ...defaultState };
     let database = null;
     let hasActivityHistory = false;
-    let visibleActivityCount = 3;
-    if (!Array.isArray(state.cats)) state.cats = starterCats;
+    let visibleActivityCount = 4;
+    if (!Array.isArray(state.cats)) state.cats = [];
     if (!Array.isArray(state.completed)) state.completed = [];
     let pendingImage = '';
     let pendingProfileImage = '';
@@ -751,6 +758,7 @@
     let currentLocation = null;
     let locationRequestPending = false;
     let activeQuestPeriod = 'daily';
+    const questShowAll = { daily: false, weekly: false, monthly: false, lifetime: false };
     let leafletMap = null;
     let catMarkerLayer = null;
     let userLocationMarker = null;
@@ -799,7 +807,7 @@
       });
       const olderCount = activities.length - visibleActivities.length;
       if (olderCount > 0) {
-        activityMarkup.push(`<button class="activity-more" type="button" data-activity-more aria-label="Show older notifications">Click more<span>${olderCount} older</span></button>`);
+        activityMarkup.push(`<button class="activity-more" type="button" data-activity-more aria-label="Show older notifications">See more<span>${olderCount} older</span></button>`);
       }
       $('#activityList').innerHTML = activityMarkup.join('');
     }
@@ -910,10 +918,18 @@
           hasActivityHistory = Array.isArray(saved.activities);
         } catch {}
       }
-      // The authenticated SQLite user record owns the account identity.
+      // The authenticated SQLite user record owns the account identity and uploaded cats.
       state.name = account.name;
       state.profileCreated = true;
-      if (!Array.isArray(state.cats)) state.cats = starterCats;
+      state.cats = Array.isArray(initialCats) ? initialCats.map((cat) => ({ ...cat })) : [];
+      if (!Array.isArray(state.claimed)) state.claimed = [];
+      if (Array.isArray(initialAchievements)) {
+        for (const item of initialAchievements) {
+          if (item.achievementKey && !state.claimed.includes(item.achievementKey)) {
+            state.claimed.push(item.achievementKey);
+          }
+        }
+      }
       for (const cat of state.cats) {
         normalizeCoatRecord(cat);
         if (!Object.prototype.hasOwnProperty.call(catMomentLabels, cat.moment)) cat.moment = '';
@@ -1000,7 +1016,7 @@
         const entries = groupLevels.map((level) => {
           const reached = level.number <= currentLevel;
           const current = level.number === currentLevel;
-          return `<div class="level-entry${reached ? ' reached' : ''}${current ? ' current' : ''}" data-level="${level.number}"${current ? ' aria-current="step"' : ''}><span class="level-entry-number">Level ${level.number}</span><span class="level-entry-name">${esc(level.name)}</span><span class="level-entry-xp">${level.xp.toLocaleString()} XP</span></div>`;
+          return `<div class="level-entry${reached ? ' reached' : ''}${current ? ' current' : ''}" data-level="${level.number}"${current ? ' aria-current="step"' : ''}><span class="level-entry-number">Level ${level.number}</span><span class="level-entry-name">${esc(level.name)}</span><span class="level-entry-xp">${level.xp.toLocaleString()} XP · +${level.coins} 🪙</span></div>`;
         }).join('');
         return `<section class="level-catalog-group"><h3 class="level-catalog-heading">Levels ${firstLevel}-${firstLevel + 9}: ${group.title}</h3>${entries}</section>`;
       }).join('');
@@ -1303,11 +1319,17 @@
       requestAnimationFrame(() => leafletMap.invalidateSize());
     }
     function renderAchievements(target) {
-      $(target).innerHTML = lifetimeAchievements().map((item) => {
+      const allItems = lifetimeAchievements();
+      const visibleItems = questShowAll.lifetime ? allItems : allItems.slice(0, 4);
+      const markup = visibleItems.map((item) => {
         const percent = Math.min(100, item.progress / item.goal * 100);
         const label = item.progressLabel || `${Math.min(item.progress, item.goal)} / ${item.goal}`;
         return `<div class="achievement ${item.done ? '' : 'locked'}"><div class="achievement-icon">${item.icon}</div><div style="flex:1;min-width:0"><strong>${item.title}${item.done ? ' · unlocked' : ''}</strong><small>${item.desc}</small><div class="achievement-progress"><span style="width:${percent}%"></span></div><small>${label} · +${item.reward} XP · +${coinsForAchievement(item)} coins</small></div></div>`;
-      }).join('');
+      });
+      if (!questShowAll.lifetime && allItems.length > 4) {
+        markup.push(`<button class="activity-more" type="button" data-achievement-more aria-label="View more lifetime achievements">View more<span>${allItems.length - 4} more</span></button>`);
+      }
+      $(target).innerHTML = markup.join('');
     }
     function renderQuests() {
       document.querySelectorAll('[data-quest-period]').forEach((tab) => {
@@ -1323,14 +1345,19 @@
       if (isLifetime) return;
       const periodKey = activeQuestPeriod === 'daily' ? dateKey(new Date()) : activeQuestPeriod === 'weekly' ? weekKey(new Date()) : `${new Date().getFullYear()}-${String(new Date().getMonth() + 1).padStart(2, '0')}`;
       const items = currentChallenges(activeQuestPeriod);
-      $('#questList').innerHTML = items.map((item) => {
+      const visibleItems = questShowAll[activeQuestPeriod] ? items : items.slice(0, 4);
+      const markup = visibleItems.map((item) => {
         const claimKey = `${activeQuestPeriod}-${periodKey}-${item.id}`;
         const claimed = state.claimed.includes(claimKey);
         const complete = item.isComplete ?? item.progress >= item.goal;
         const percent = item.percent ?? Math.min(100, item.progress / item.goal * 100);
         const progressLabel = item.progressLabel || `${Math.min(item.progress, item.goal)} / ${item.goal}`;
         return `<article class="quest"><div class="quest-icon">${item.icon}</div><div><div class="quest-title">${item.title}${claimed ? ' ✓' : ''}</div><div class="quest-desc">${item.desc}</div><div class="quest-progress"><span style="width:${percent}%"></span></div><div class="quest-progress-copy">${progressLabel}</div></div><div class="quest-reward">${claimed ? 'DONE' : `+${item.reward} XP<br>+${coinsForAchievement(item)} coins`}</div></article>`;
-      }).join('');
+      });
+      if (!questShowAll[activeQuestPeriod] && items.length > 4) {
+        markup.push(`<button class="activity-more" type="button" data-quest-more aria-label="View more ${activeQuestPeriod} achievements">View more<span>${items.length - 4} more</span></button>`);
+      }
+      $('#questList').innerHTML = markup.join('');
     }
     function dailyDemoXp(name, today) {
       let hash = 2166136261;
@@ -1340,21 +1367,41 @@
       }
       return 75 + (hash >>> 0) % 550;
     }
+    function tierForXp(xpValue) {
+      let index = 0;
+      while (index + 1 < levels.length && xpValue >= levels[index + 1].xp) index++;
+      return { index, level: index + 1, ...levels[index] };
+    }
     function renderLeaders() {
       const today = dateKey(new Date());
       const demos = [
-        { name: 'Jules Dela Cruz', title: 'Daily demo standing · 18 cats', img: 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=100&q=75' },
-        { name: 'kenji.jpg', title: 'Daily demo standing · 11 cats', img: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=75' },
-        { name: 'Pia M.', title: 'Daily demo standing · 8 cats', img: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=100&q=75' },
-        { name: 'Ming the Merciful', title: 'Daily demo standing · 2 cats', img: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=100&q=75' }
-      ].map((person) => ({ ...person, xp: dailyDemoXp(person.name, today) }));
+        { name: 'Jules Dela Cruz', cats: 18, img: 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=100&q=75' },
+        { name: 'kenji.jpg', cats: 11, img: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=75' },
+        { name: 'Pia M.', cats: 8, img: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=100&q=75' },
+        { name: 'Ming the Merciful', cats: 2, img: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=100&q=75' }
+      ].map((person) => {
+        const xp = dailyDemoXp(person.name, today);
+        const tier = tierForXp(xp);
+        return { ...person, xp, level: tier.level, levelMoniker: tier.name };
+      });
+      const myTier = currentTier();
       const people = [
         ...demos,
-        { name: state.name, title: `${currentTier().name} · ${newFaceCats().length} cats`, xp: dailyActivityXp(), img: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=75', you: true }
-      ].sort((a, b) => b.xp - a.xp);
+        {
+          name: state.name,
+          cats: newFaceCats().length,
+          xp: dailyActivityXp(),
+          level: myTier.index + 1,
+          levelMoniker: myTier.name,
+          img: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=75',
+          you: true
+        }
+      ].sort((a, b) => (b.level - a.level) || (b.xp - a.xp));
       const rank = people.findIndex((person) => person.you) + 1;
       $('#myRank').textContent = `#${rank}`;
-      $('#leaderList').innerHTML = people.map((person, index) => `<div class="leader-row ${person.you ? 'you' : ''}"><span class="leader-place">${index + 1}</span><img class="avatar" src="${person.you && state.profilePhoto ? esc(state.profilePhoto) : person.img}" alt=""><div><div class="leader-name">${esc(person.name)}${person.you ? ' (you)' : ''}</div><div class="leader-title">${esc(person.title)}</div></div><span class="leader-xp">${person.xp.toLocaleString()} XP</span></div>`).join('');
+      const rankedPeople = people.map((person, index) => ({ ...person, rank: index + 1 }));
+      const visiblePeople = rank <= 3 ? rankedPeople.slice(0, 3) : [...rankedPeople.slice(0, 3), rankedPeople[rank - 1]];
+      $('#leaderList').innerHTML = visiblePeople.map((person) => `<div class="leader-row ${person.you ? 'you' : ''}"><span class="leader-place">${person.rank}</span><img class="avatar" src="${person.you && state.profilePhoto ? esc(state.profilePhoto) : person.img}" alt=""><div><div class="leader-name">${esc(person.name)}${person.you ? ' (you)' : ''}</div><div class="leader-title">${esc(person.levelMoniker)} · ${person.cats} cats</div></div><span class="leader-xp">LVL ${String(person.level).padStart(2, '0')}</span></div>`).join('');
     }
     let dailyRefreshTimer = null;
     function scheduleDailyRefresh() {
@@ -1374,7 +1421,10 @@
         const index = indexByPattern.has(cat.pattern) ? indexByPattern.get(cat.pattern) : categories.length - 1;
         categories[index].count++;
       });
-      $('#coatFamilyGrid').innerHTML = categories.map((pattern) => `<button type="button" class="coat-family" data-coat-pattern="${esc(pattern.name)}" aria-label="Learn about ${esc(pattern.name)} coat pattern, ${esc(pattern.rarity)}, ${pattern.xp} XP"><strong>${esc(pattern.name)} · ${esc(pattern.rarity)}</strong><span class="coat-family-detail"><img class="coat-family-thumb" src="${esc(coatPhotoUrl(pattern.imageFile, 160))}" alt="" loading="lazy"><span class="coat-family-description">${esc(pattern.description)}</span></span><small>+${pattern.xp} XP · ${pattern.count} collected</small></button>`).join('');
+      $('#coatFamilyGrid').innerHTML = categories.map((pattern) => {
+        const patternCoins = Math.max(2, Math.round(pattern.xp / 10));
+        return `<button type="button" class="coat-family" data-coat-pattern="${esc(pattern.name)}" aria-label="Learn about ${esc(pattern.name)} coat pattern, ${esc(pattern.rarity)}, ${pattern.xp} XP, ${patternCoins} coins"><strong>${esc(pattern.name)} · ${esc(pattern.rarity)}</strong><span class="coat-family-detail"><img class="coat-family-thumb" src="${esc(coatPhotoUrl(pattern.imageFile, 160))}" alt="" loading="lazy"><span class="coat-family-description">${esc(pattern.description)}</span></span><small>+${pattern.xp} XP · +${patternCoins} coins · ${pattern.count} collected</small></button>`;
+      }).join('');
       const total = categories.reduce((sum, category) => sum + category.count, 0);
       $('#pieTotal').textContent = total;
       let end = 0;
@@ -1388,7 +1438,9 @@
       $('#catBreakdownLegend').innerHTML = categories.map((pattern) => `<div class="chart-legend-row"><span class="chart-swatch" style="background:${pattern.color}"></span><span>${esc(pattern.name)}</span><strong>${pattern.count}</strong></div>`).join('');
       const colorCounts = new Map(coatColors.map((color) => [color, 0]));
       userCats().forEach((cat) => colorCounts.set(cat.color, (colorCounts.get(cat.color) || 0) + 1));
-      $('#catColorLegend').innerHTML = [...colorCounts].filter(([, count]) => count > 0).map(([color, count]) => `<span class="field-guide-color">${esc(color)}<strong>${count}</strong></span>`).join('') || '<span class="field-guide-color">No fur colors recorded yet</span>';
+      if ($('#catColorLegend')) {
+        $('#catColorLegend').innerHTML = [...colorCounts].filter(([, count]) => count > 0).map(([color, count]) => `<span class="field-guide-color">${esc(color)}<strong>${count}</strong></span>`).join('') || '<span class="field-guide-color">No fur colors recorded yet</span>';
+      }
     }
     function renderShop() {
       const owned = new Set(state.ownedCollectibles);
@@ -1413,13 +1465,10 @@
       $('#shopGrid').innerHTML = shopItems.map((item) => {
         const isOwned = owned.has(item.id);
         const canAfford = Number(state.coins || 0) >= item.cost;
-        const familiarityCount = item.colors || item.patterns ? userCats().filter((cat) =>
-          (!item.colors || item.colors.includes(cat.color)) && (!item.patterns || item.patterns.includes(cat.pattern))
-        ).length : 0;
-        const hasCoatRequirement = Boolean(item.colors || item.patterns);
-        const familiarityLocked = hasCoatRequirement && familiarityCount < item.familiarity;
-        const buttonLabel = isOwned ? 'On shelf' : familiarityLocked ? `${familiarityCount}/${item.familiarity} familiar` : canAfford ? 'Add to shelf' : 'Need coins';
-        return `<article class="shop-item"><div class="shop-icon">${item.icon}</div><div><div class="shop-name">${esc(item.name)}</div><div class="shop-cost">🪙 ${item.cost}</div>${hasCoatRequirement ? `<div class="shop-cost">${familiarityCount}/${item.familiarity} coat finds</div>` : ''}</div><button class="shop-buy" type="button" data-shop-buy="${item.id}" ${isOwned || !canAfford || familiarityLocked ? 'disabled' : ''}>${buttonLabel}</button></article>`;
+        const missingPrev = item.requires && !owned.has(item.requires);
+        const prevItem = missingPrev ? shopItems.find((entry) => entry.id === item.requires) : null;
+        const buttonLabel = isOwned ? 'On shelf' : missingPrev ? `Unlock ${prevItem?.tier || 'previous'} first` : canAfford ? 'Add to shelf' : 'Need coins';
+        return `<article class="shop-item"><div class="shop-icon">${item.icon}</div><div><div class="shop-name">${esc(item.name)}</div><div class="shop-cost">🪙 ${item.cost}${item.tier ? ` · ${item.tier}` : ''}</div></div><button class="shop-buy" type="button" data-shop-buy="${item.id}" ${isOwned || !canAfford || missingPrev ? 'disabled' : ''}>${buttonLabel}</button></article>`;
       }).join('');
     }
     function populateCollectionMapFilters() {
@@ -1629,6 +1678,11 @@
             state.coins += rewardCoins;
             earnedXp += item.reward;
             earnedCoins += rewardCoins;
+            fetch('/api/achievements', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': csrfToken },
+              body: JSON.stringify({ achievementKey: claimKey, periodType: period, periodKey: keys[period], xpAwarded: item.reward, coinsAwarded: rewardCoins })
+            }).catch(() => {});
             recordActivity('quest', `${period[0].toUpperCase()}${period.slice(1)} challenge completed`, `${item.title} · ${item.desc}`, item.reward, rewardCoins);
           }
         }
@@ -1642,6 +1696,11 @@
           state.coins += rewardCoins;
           earnedXp += item.reward;
           earnedCoins += rewardCoins;
+          fetch('/api/achievements', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': csrfToken },
+            body: JSON.stringify({ achievementKey: claimKey, periodType: 'lifetime', periodKey: 'lifetime', xpAwarded: item.reward, coinsAwarded: rewardCoins })
+          }).catch(() => {});
           recordActivity('achievement', 'Lifetime achievement unlocked', item.title, item.reward, rewardCoins);
         }
       }
@@ -1694,6 +1753,16 @@
       const silverTabbyBonus = cat.pattern === 'Tabby' && cat.color === 'Silver' ? 7 : 0;
       return 15 + (newFace ? 12 : 0) + (colorBonuses[cat.color] || 0) + (patternBonuses[cat.pattern] || 0) + silverTabbyBonus;
     }
+    document.addEventListener('click', (event) => {
+      if (event.target.closest('[data-quest-more]')) {
+        questShowAll[activeQuestPeriod] = true;
+        renderQuests();
+      }
+      if (event.target.closest('[data-achievement-more]')) {
+        questShowAll.lifetime = true;
+        renderAchievements('#achievementList');
+      }
+    });
     document.querySelectorAll('[data-screen]').forEach((button) => button.addEventListener('click', () => {
       const name = button.dataset.screen;
       document.querySelectorAll('.screen').forEach((screen) => screen.classList.toggle('active', screen.id === `screen-${name}`));
@@ -1983,9 +2052,26 @@
       const repeatCount = repeatedPhotoCount(pendingImage, area);
       const newFace = requestedNewFace && repeatCount === 0;
       const cat = { id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()), name: $('#catName').value.trim() || placeProfile?.name || (newFace ? `${pattern} ${color} pal ${newFaceCats().length + 1}` : `${pattern} ${color} regular`), pattern, color, area, image: pendingImage, fat: Number($('#fatness').value), gangster: Number($('#gangster').value), ratingScale: 5, note: $('#catNote').value.trim(), moment: $('#catMoment').value, placeType, placeMoniker: placeProfile?.moniker || '', newFace, capturedAt: new Date().toISOString(), locationSource: 'gps', locationAccuracy: location.accuracy, time: 'just now', lat: location.lat, lng: location.lng, seeded: false };
+      const hadPatternBefore = userCats().some((existing) => existing.pattern === cat.pattern);
+      const hadColorBefore = userCats().some((existing) => existing.color === cat.color);
       const captureXp = catExperience(cat, repeatCount);
       const captureCoins = coinsForCat(cat, newFace);
       state.cats.push(cat); state.xp += captureXp; state.coins += captureCoins;
+      if (!hadPatternBefore) {
+        const patternBonus = Math.max(2, Math.round(rarityForCat(cat).xp / 10));
+        state.coins += patternBonus;
+        recordActivity('coat', 'New coat pattern unlocked', `${cat.pattern} pattern added to your field guide.`, 0, patternBonus, cat.capturedAt);
+      }
+      if (!hadColorBefore) {
+        const colorBonus = 3;
+        state.coins += colorBonus;
+        recordActivity('coat', 'New fur color unlocked', `${cat.color} fur color added to your field guide.`, 0, colorBonus, cat.capturedAt);
+      }
+      fetch('/api/cats', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': csrfToken },
+        body: JSON.stringify(cat)
+      }).catch(() => {});
       const moment = momentLabel(cat.moment);
       recordActivity('cat', 'Cat sighting posted', `${cat.name} · ${cat.pattern} · ${cat.color}${moment ? ` · ${moment}` : ''} · ${area} · ${newFace ? 'new cat' : 'returning/repeat photo'}`, captureXp, captureCoins, cat.capturedAt);
       const questBonus = refreshQuests(); render(); closeUpload();
