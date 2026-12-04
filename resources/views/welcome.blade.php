@@ -565,8 +565,10 @@
           <div class="collectible-shelf" id="collectibleShelf" aria-label="Beds, scratchers, and toys collected"></div>
           <p class="shelf-caption" id="shelfCaption"></p>
         </div>
-        <div class="section-heading"><div><div class="eyebrow">Beds, scratchers & toys</div><h2 style="margin-top:4px">Cat corner shop</h2></div></div>
-        <div class="shop-grid" id="shopGrid"></div>
+        <details class="level-catalog" id="shopDisclosure" style="margin-top:16px">
+          <summary style="cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between"><div><div class="eyebrow">Beds, scratchers & toys</div><h2 style="margin-top:4px">Cat corner shop</h2></div><span class="text-action">Open shop ▾</span></summary>
+          <div class="shop-grid" id="shopGrid" style="margin-top:12px"></div>
+        </details>
         <div class="profile-footer">NEKOFINDER: YOUR NEIGHBORHOOD CATS SYSTEM<p>MADE FOR CAT LOVERS, BY CAT LOVERS</p></div>
         <p class="profile-data-note">Photos and profile items are saved on this device. GPS is refreshed for each sighting.</p>
       </section>
@@ -611,7 +613,7 @@
         <div class="rating-fields"><div><label class="field-label" for="missingPattern">COAT PATTERN</label><select class="field" id="missingPattern"></select></div><div><label class="field-label" for="missingColor">FUR COLOR</label><select class="field" id="missingColor"></select></div></div>
         <label class="field-label" for="missingContact">CONTACT NUMBER</label><input class="field" id="missingContact" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" required placeholder="Phone number">
         <label class="field-label" for="missingMarks">DISTINGUISHING MARKS</label><textarea class="field" id="missingMarks" maxlength="180" placeholder="Birthmarks, scars, collar, eye color, unique patches"></textarea>
-        <div class="rating-fields"><div><label class="field-label" for="missingArea">LAST SEEN AREA</label><input class="field" id="missingArea" maxlength="60" required placeholder="Street, landmark, neighborhood"></div><div><label class="field-label" for="missingDate">APPROX. DATE LAST SEEN</label><input class="field" id="missingDate" type="date" required></div></div>
+        <div class="rating-fields"><div><label class="field-label" for="missingArea">LAST SEEN AREA (PIN ONLY)</label><input class="field" id="missingArea" maxlength="60" required readonly placeholder="Pin last seen location on map"></div><div><label class="field-label" for="missingDate">APPROX. DATE LAST SEEN</label><input class="field" id="missingDate" type="date" required></div></div>
         <div class="gps-row" style="margin-top:9px"><div class="gps-copy"><div class="gps-title">📍 Optional last-seen pin</div><div class="gps-status" id="missingGpsStatus">Area text only</div></div><button class="pin-button secondary" id="missingGpsButton" type="button">Pin current GPS</button></div>
         <p class="field-hint">Use GPS only if you are at the last-seen spot. Only pinned notices get a red ! map alert; text locations are never guessed.</p>
         <label class="field-label" for="missingReward">OPTIONAL REWARD</label><input class="field" id="missingReward" maxlength="90" placeholder="e.g. Reward offered, contact for details">
@@ -761,6 +763,22 @@
     const questShowAll = { daily: false, weekly: false, monthly: false, lifetime: false };
     let leafletMap = null;
     let catMarkerLayer = null;
+    let publicMapPins = [];
+    function refreshPublicMapPins() {
+      const lat = currentLocation?.lat ?? 8.9475;
+      const lng = currentLocation?.lng ?? 125.5406;
+      fetch(`/api/map-pins?lat=${encodeURIComponent(lat)}&lng=${encodeURIComponent(lng)}`, {
+        headers: { 'Accept': 'application/json' }
+      })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (data && Array.isArray(data.pins)) {
+            publicMapPins = data.pins;
+            renderMapPins();
+          }
+        })
+        .catch(() => {});
+    }
     let userLocationMarker = null;
     let centeredOnUser = false;
     const $ = (selector) => document.querySelector(selector);
@@ -1282,7 +1300,9 @@
     function renderMapPins() {
       if (!leafletMap || !catMarkerLayer) return;
       catMarkerLayer.clearLayers();
-      const visibleCats = state.cats.filter((cat) => cat.seeded || state.sharePins);
+      const myVisibleCats = state.cats.filter((cat) => cat.seeded || state.sharePins);
+      const seenIds = new Set(myVisibleCats.map((c) => c.id));
+      const visibleCats = [...myVisibleCats, ...publicMapPins.filter((c) => !seenIds.has(c.id))];
       visibleCats.forEach((cat) => {
         if (cat.lat == null || cat.lng == null || !Number.isFinite(Number(cat.lat)) || !Number.isFinite(Number(cat.lng))) return;
         const icon = L.divIcon({ className: 'cat-marker-shell', html: `<div class="leaflet-cat-marker"><img src="${esc(cat.image)}" alt=""></div>`, iconSize: [38, 38], iconAnchor: [19, 34], popupAnchor: [0, -31] });
@@ -1291,19 +1311,20 @@
         const popup = `<strong>${esc(cat.name)}</strong><br>${esc(cat.pattern)} · ${esc(cat.color)} · ${esc(cat.area || 'Butuan City')}${placeLine}<br>Fatness ${cat.fat}/5 · Gangster ${cat.gangster}/5`;
         L.marker([Number(cat.lat), Number(cat.lng)], { icon }).bindPopup(popup).addTo(catMarkerLayer);
       });
-      const activeMissingPins = state.missingCats.filter((post) => post.status !== 'found' &&
+      const missingPins = state.missingCats.filter((post) =>
         post.lastSeenLat != null && post.lastSeenLng != null &&
         Number.isFinite(Number(post.lastSeenLat)) && Number.isFinite(Number(post.lastSeenLng)));
-      activeMissingPins.forEach((post) => {
+      missingPins.forEach((post) => {
+        const isFound = post.status === 'found';
         const icon = L.divIcon({
           className: 'missing-marker-shell',
-          html: '<div class="leaflet-missing-marker" aria-hidden="true"><span>!</span></div>',
+          html: `<div class="leaflet-missing-marker" style="box-shadow:0 0 0 6px rgba(217,56,56,0.35),0 0 18px 5px rgba(217,56,56,0.75)" aria-hidden="true"><span>${isFound ? '✓' : '!'}</span></div>`,
           iconSize: [38, 38], iconAnchor: [19, 34], popupAnchor: [0, -31]
         });
-        const popup = `<strong>Missing cat alert · ${esc(post.name)}</strong><br>Last seen ${esc(post.area)} · ${esc(post.lastSeenDate || 'date not recorded')}<br>${esc(post.pattern || 'Pattern unsure')} · ${esc(post.color || 'Color unsure')}`;
+        const popup = `<strong>${isFound ? 'Reunited cat' : 'Missing cat alert'} · ${esc(post.name)}</strong><br>Last seen ${esc(post.area)} · ${esc(post.lastSeenDate || 'date not recorded')}<br>${esc(post.pattern || 'Pattern unsure')} · ${esc(post.color || 'Color unsure')}`;
         L.marker([Number(post.lastSeenLat), Number(post.lastSeenLng)], { icon }).bindPopup(popup).addTo(catMarkerLayer);
       });
-      $('#mapCount').textContent = `${String(visibleCats.length).padStart(2, '0')} SPOTS${activeMissingPins.length ? ` · ${activeMissingPins.length} LOST` : ''}`;
+      $('#mapCount').textContent = `${String(visibleCats.length).padStart(2, '0')} SPOTS${missingPins.length ? ` · ${missingPins.length} MISSING` : ''}`;
     }
     function initializeMap() {
       if (!window.L) {
@@ -1311,6 +1332,7 @@
         return;
       }
       if (leafletMap) return;
+      refreshPublicMapPins();
       leafletMap = L.map('leafletMap', { zoomControl: true, scrollWheelZoom: false }).setView([8.947, 125.543], 14);
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a>' }).addTo(leafletMap);
       catMarkerLayer = L.layerGroup().addTo(leafletMap);
@@ -1462,14 +1484,14 @@
       $('#shelfCaption').textContent = ownedItems.length
         ? `${ownedItems.length} treasure${ownedItems.length === 1 ? '' : 's'} collected.`
         : 'Three display spots are ready for beds, scratchers, and toys you earn.';
-      $('#shopGrid').innerHTML = shopItems.map((item) => {
-        const isOwned = owned.has(item.id);
-        const canAfford = Number(state.coins || 0) >= item.cost;
-        const missingPrev = item.requires && !owned.has(item.requires);
-        const prevItem = missingPrev ? shopItems.find((entry) => entry.id === item.requires) : null;
-        const buttonLabel = isOwned ? 'On shelf' : missingPrev ? `Unlock ${prevItem?.tier || 'previous'} first` : canAfford ? 'Add to shelf' : 'Need coins';
-        return `<article class="shop-item"><div class="shop-icon">${item.icon}</div><div><div class="shop-name">${esc(item.name)}</div><div class="shop-cost">🪙 ${item.cost}${item.tier ? ` · ${item.tier}` : ''}</div></div><button class="shop-buy" type="button" data-shop-buy="${item.id}" ${isOwned || !canAfford || missingPrev ? 'disabled' : ''}>${buttonLabel}</button></article>`;
-      }).join('');
+      $('#shopGrid').innerHTML = shopItems
+        .filter((item) => !item.requires || owned.has(item.requires))
+        .map((item) => {
+          const isOwned = owned.has(item.id);
+          const canAfford = Number(state.coins || 0) >= item.cost;
+          const buttonLabel = isOwned ? 'On shelf' : canAfford ? 'Add to shelf' : 'Need coins';
+          return `<article class="shop-item"><div class="shop-icon">${item.icon}</div><div><div class="shop-name">${esc(item.name)}</div><div class="shop-cost">🪙 ${item.cost}${item.tier ? ` · ${item.tier}` : ''}</div></div><button class="shop-buy" type="button" data-shop-buy="${item.id}" ${isOwned || !canAfford ? 'disabled' : ''}>${buttonLabel}</button></article>`;
+        }).join('');
     }
     function populateCollectionMapFilters() {
       const previousPlace = $('#catFilterPlace').value;
@@ -2070,7 +2092,7 @@
       fetch('/api/cats', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': csrfToken },
-        body: JSON.stringify(cat)
+        body: JSON.stringify({ ...cat, isPublic: Boolean(state.sharePins) })
       }).catch(() => {});
       const moment = momentLabel(cat.moment);
       recordActivity('cat', 'Cat sighting posted', `${cat.name} · ${cat.pattern} · ${cat.color}${moment ? ` · ${moment}` : ''} · ${area} · ${newFace ? 'new cat' : 'returning/repeat photo'}`, captureXp, captureCoins, cat.capturedAt);

@@ -50,6 +50,32 @@ class CatRepository
             'time_label' => $data['time'] ?? 'just now',
             'lat' => $data['lat'] ?? null,
             'lng' => $data['lng'] ?? null,
+            'is_public' => (bool) ($data['isPublic'] ?? false),
         ]);
+    }
+
+    /**
+     * Return public cat pins from all users within a 50km radius.
+     *
+     * @return Collection<int, array<string, mixed>>
+     */
+    public function publicWithinRadius(float $lat, float $lng, float $radiusKm = 50.0): Collection
+    {
+        return Cat::query()
+            ->where('is_public', true)
+            ->whereNotNull('lat')
+            ->whereNotNull('lng')
+            ->get()
+            ->filter(function (Cat $cat) use ($lat, $lng, $radiusKm) {
+                $earthRadius = 6371.0;
+                $dLat = deg2rad((float) $cat->lat - $lat);
+                $dLng = deg2rad((float) $cat->lng - $lng);
+                $a = sin($dLat / 2) ** 2
+                    + cos(deg2rad($lat)) * cos(deg2rad((float) $cat->lat)) * sin($dLng / 2) ** 2;
+                $distance = 2 * $earthRadius * asin(min(1.0, sqrt($a)));
+                return $distance <= $radiusKm;
+            })
+            ->map(fn (Cat $cat) => $cat->toFrontendArray())
+            ->values();
     }
 }

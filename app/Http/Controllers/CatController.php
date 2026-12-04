@@ -19,6 +19,16 @@ class CatController extends Controller
         ]);
     }
 
+    public function mapPins(Request $request): JsonResponse
+    {
+        $lat = (float) $request->query('lat', 8.9475);
+        $lng = (float) $request->query('lng', 125.5406);
+
+        return response()->json([
+            'pins' => $this->cats->publicWithinRadius($lat, $lng, 50.0),
+        ]);
+    }
+
     public function store(Request $request): JsonResponse
     {
         $validated = $request->validate([

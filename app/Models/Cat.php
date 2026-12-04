@@ -29,6 +29,7 @@ class Cat extends Model
         'time_label',
         'lat',
         'lng',
+        'is_public',
     ];
 
     protected function casts(): array
@@ -42,6 +43,7 @@ class Cat extends Model
             'location_accuracy' => 'float',
             'lat' => 'float',
             'lng' => 'float',
+            'is_public' => 'boolean',
         ];
     }
 
